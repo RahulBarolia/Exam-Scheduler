@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@import "tailwindcss";
+
+* {
+  /* border: none; */
+  outline: none;
+  text-transform: capitalize;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+}
+
+.td {
+  @apply text-sm text-gray-200 px-4 py-3 text-center border-b border-zinc-800;
+}
+
+.fc {
+  --fc-border-color: #27272a;
+  --fc-page-bg-color: #18181b;
+  --fc-today-bg-color: rgba(255, 255, 255, 0.05);
+}
+
+.fc-toolbar-title {
+  color: #e5e7eb;
+}
+
+.fc-button {
+  background: #09090b !important;
+  border-radius: 2px;
+  /* border: 1px solid #27272a !important; */
+  color: #e5e7eb !important;
+}
+
+.fc-button:hover {
+  background: #18181b !important;
+}
+
+.fc-daygrid-day-number {
+  color: #d4d4d8;
+}
+
+.fc .fc-col-header-cell-cushion {
+  @apply text-amber-400;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}
