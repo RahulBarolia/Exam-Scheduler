@@ -1,9 +1,8 @@
 import { Check, File, Upload } from "lucide-react";
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import * as XLSX from "xlsx";
 import { useExamStore } from "../store/examStore";
 import { parseExamDates } from "../utils/parseDates";
-import { loadExamsFromDB, saveExamsToDB } from "../db/indexedDB";
 
 function normalizeExcelData(rawData) {
   return rawData.map((exam, index) => ({
@@ -51,14 +50,11 @@ function normalizeExcelData(rawData) {
 
 const ExcelUpload = () => {
   const setExams = useExamStore((state) => state.setExams);
-
   const exams = useExamStore((state) => state.exams);
-
   const fileRef = useRef(null);
 
   const handleFile = (e) => {
     const file = e.target.files[0];
-
     if (!file) return;
 
     const reader = new FileReader();
@@ -69,48 +65,39 @@ const ExcelUpload = () => {
       const sheet = workbook.Sheets[sheetName];
       const jsonData = XLSX.utils.sheet_to_json(sheet);
 
-      // console.log("json data", jsonData);
-
       const normalizedData = normalizeExcelData(jsonData);
-
-      // console.log("normalizedData:", normalizedData);
-
       setExams(normalizedData);
-
-      // saveExamsToDB(normalizedData);
     };
+
     reader.readAsArrayBuffer(file);
   };
 
   return (
-    <div className="p-6 max-w-80 flex items-center justify-between">
+    <div className="flex items-center gap-4">
       <div
-        className="p-6 rounded text-gray-200 bg-zinc-700 cursor-pointer"
         onClick={() => fileRef.current.click()}
+        className="flex items-center gap-2 px-5 py-3 rounded-lg border border-slate-300 bg-white text-slate-700 shadow-sm cursor-pointer hover:bg-slate-50 transition"
       >
-        <span className="flex space-x-2">
-          <Upload size={24} />
-          <span>Upload Excel</span>
-          <input
-            type="file"
-            ref={fileRef}
-            accept=".xlsx, .xls"
-            className="hidden"
-            onChange={handleFile}
-          />
-        </span>
+        <Upload size={20} className="text-indigo-600" />
+        <span className="font-medium">Upload Excel</span>
+
+        <input
+          type="file"
+          ref={fileRef}
+          accept=".xlsx, .xls"
+          className="hidden"
+          onChange={handleFile}
+        />
       </div>
 
-      {exams?.length ? (
-        <div className="p-6 relative rounded text-gray-200 bg-blue-400">
-          <File size={24} />
+      {exams?.length > 0 && (
+        <div className="relative flex items-center justify-center w-12 h-12 rounded-lg bg-indigo-50 border border-indigo-200">
+          <File size={20} className="text-indigo-600" />
           <Check
-            size={24}
-            className="absolute -right-1 -top-1 w-8 h-8 rounded-full shadow-md  bg-blue-500 border-2 border-white"
+            size={16}
+            className="absolute -top-2 -right-2 bg-indigo-600 text-white rounded-full p-0.5 shadow"
           />
         </div>
-      ) : (
-        <span></span>
       )}
     </div>
   );

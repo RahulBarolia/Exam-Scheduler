@@ -20,12 +20,14 @@ const ExamCalendar = () => {
   };
 
   return (
-    <div className="bg-zinc-900 p-2 h-full w-full rounded">
+    <div className="bg-white p-4 h-full w-full rounded-xl shadow-sm border border-slate-200">
       <FullCalendar
         ref={calendarRef}
-        plugins={[dayGridPlugin, interactionPlugin]}
+        plugins={[dayGridPlugin]}
         initialView="dayGridMonth"
         height="auto"
+        dayHeaderClassNames="text-slate-600 font-medium"
+        dayCellClassNames="hover:bg-slate-50 transition"
         customButtons={{
           downloadPdf: {
             text: "Download PDF",
@@ -43,11 +45,11 @@ const ExamCalendar = () => {
           if (!data) return;
 
           const dotWrap = document.createElement("div");
-          dotWrap.className = "flex justify-center gap-1 mt-1";
+          dotWrap.className = "flex justify-center gap-1";
 
           data.forEach(() => {
             const dot = document.createElement("span");
-            dot.className = "w-2 h-2 rounded-full bg-zinc-400";
+            dot.className = "w-2 h-2 rounded-full bg-indigo-400";
             dotWrap.appendChild(dot);
           });
 
@@ -58,33 +60,33 @@ const ExamCalendar = () => {
           info.el.onmouseenter = (e) => {
             tooltip = document.createElement("div");
             tooltip.className =
-              "fixed z-50 bg-black border border-zinc-700 rounded-lg shadow-xl text-xs";
+              "fixed z-50 bg-white border border-slate-200 rounded-xl shadow-2xl text-xs text-slate-700";
 
             tooltip.innerHTML = `
-              <div class="px-3 py-2 border-b border-zinc-700 font-semibold text-zinc-200">
+              <div class="px-4 py-2 border-b border-slate-200 font-semibold text-slate-800 bg-slate-50 rounded-t-xl">
                 ${date} • ${data.length} Exams
               </div>
 
-              <table class="w-full border-collapse text-zinc-300">
-                <thead class="bg-zinc-900">
+              <table class="w-full border-collapse">
+                <thead class="bg-slate-100 text-slate-600">
                   <tr>
-                    <th class="px-2 py-1 text-left border-b border-zinc-800">Exam</th>
-                    <th class="px-2 py-1 text-left border-b border-zinc-800">SO</th>
-                    <th class="px-2 py-1 text-left border-b border-zinc-800">Resp</th>
-                    <th class="px-2 py-1 text-center border-b border-zinc-800">Shifts</th>
-                    <th class="px-2 py-1 text-center border-b border-zinc-800">Candidates</th>
+                    <th class="px-2 py-1 text-left">Exam</th>
+                    <th class="px-2 py-1 text-left">SO</th>
+                    <th class="px-2 py-1 text-left">Resp</th>
+                    <th class="px-2 py-1 text-center">Shifts</th>
+                    <th class="px-2 py-1 text-center">Candidates</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${data
                     .map(
                       (ex) => `
-                      <tr class="hover:bg-zinc-900">
-                        <td class="px-2 py-1 border-b border-zinc-800">${ex.examBody}</td>
-                        <td class="px-2 py-1 border-b border-zinc-800">${ex.saleOrder}</td>
-                        <td class="px-2 py-1 border-b border-zinc-800">${ex.responsible}</td>
-                        <td class="px-2 py-1 text-center border-b border-zinc-800">${ex.shifts}</td>
-                        <td class="px-2 py-1 text-center border-b border-zinc-800">${ex.totalCandidates}</td>
+                      <tr class="hover:bg-slate-50 transition">
+                        <td class="px-2 py-1 border-b border-b-slate-100">${ex.examBody}</td>
+                        <td class="px-2 py-1 border-b border-b-slate-100">${ex.saleOrder}</td>
+                        <td class="px-2 py-1 border-b border-b-slate-100">${ex.responsible}</td>
+                        <td class="px-2 py-1 text-center border-b border-b-slate-100">${ex.shifts}</td>
+                        <td class="px-2 py-1 text-center border-b border-b-slate-100">${ex.totalCandidates}</td>
                       </tr>
                     `
                     )
@@ -96,22 +98,22 @@ const ExamCalendar = () => {
             document.body.appendChild(tooltip);
 
             const updateTooltipPosition = (event) => {
-              const padding = 10;
-              const tooltipRect = tooltip.getBoundingClientRect();
+              const padding = 12;
+              const rect = tooltip.getBoundingClientRect();
 
               let top = event.clientY + padding;
               let left = event.clientX + padding;
 
-              if (left + tooltipRect.width > window.innerWidth) {
-                left = event.clientX - tooltipRect.width - padding;
+              if (left + rect.width > window.innerWidth) {
+                left = event.clientX - rect.width - padding;
               }
 
-              if (top + tooltipRect.height > window.innerHeight) {
-                top = event.clientY - tooltipRect.height - padding;
+              if (top + rect.height > window.innerHeight) {
+                top = event.clientY - rect.height - padding;
               }
 
-              tooltip.style.top = top + "px";
-              tooltip.style.left = left + "px";
+              tooltip.style.top = `${top}px`;
+              tooltip.style.left = `${left}px`;
             };
 
             info.el.onmousemove = updateTooltipPosition;

@@ -3,7 +3,7 @@ import ExamCalendar from "../components/ExamCalendar";
 
 const ExamCalendarPage = () => {
   return (
-    <div className="flex-1 bg-zinc-800 p-2">
+    <div className="flex-1 bg-slate-100 p-4">
       <ExamCalendar />
     </div>
   );
